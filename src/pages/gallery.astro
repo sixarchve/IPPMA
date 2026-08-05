@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const galleryItems = [
+  { title: "Orientation Gathering 2026", tag: "Event", desc: "Welcoming new Acehnese students to Malang." },
+  { title: "Cultural Dance Performance", tag: "Culture", desc: "Saman and Likok Pulo practice showcase." },
+  { title: "Annual Futsal Tournament", tag: "Sports", desc: "Inter-community sports competition." },
+  { title: "Maulid Celebration", tag: "Religious", desc: "Islamic holiday feast and gathering." },
+  { title: "Skripsi Workshop", tag: "Academic", desc: "Thesis peer mentorship session." },
+  { title: "Silaturahmi Ramadhan", tag: "Community", desc: "Community Iftar and togetherness." }
+];
+---
+
+<BaseLayout title="Gallery — IPPMA Malang">
+  <div class="page-header">
+    <div class="container">
+      <h1>Photo &amp; Media Gallery</h1>
+      <p class="subtitle">Highlights from IPPMA Malang events, gatherings, and activities.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid grid-3">
+      {galleryItems.map((item) => (
+        <div class="card gallery-card">
+          <div class="preview-box">
+            <span class="preview-title">{item.title}</span>
+          </div>
+          <div class="gallery-content">
+            <span class="badge mb-1">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="card card-dark embed-banner mt-2">
+      <div class="banner-content">
+        <h2>Follow Our Official Social Feeds</h2>
+        <p>Catch real-time photo updates, video highlights, and announcements directly on our channels.</p>
+      </div>
+      <div class="banner-actions">
+        <a href="https://instagram.com/ippma_reg" target="_blank" rel="noopener" class="btn btn-primary">Instagram @ippma_reg</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .gallery-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .preview-box {
+    background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-dark-surface) 100%);
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border-light);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .preview-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .gallery-content {
+    padding: 1.75rem;
+  }
+
+  .gallery-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .gallery-content p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .embed-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .embed-banner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .banner-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .banner-content p {
+    color: var(--color-text-light-muted);
+    font-size: 1rem;
+  }
+
+  .mb-1 { margin-bottom: 0.75rem; }
+</style>

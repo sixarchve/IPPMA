@@ -1,0 +1,214 @@
+---
+const currentPath = Astro.url.pathname.endsWith('/') && Astro.url.pathname.length > 1 ? Astro.url.pathname.slice(0, -1) : Astro.url.pathname;
+
+const navLinks = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Programs', href: '/programs' },
+  { name: 'Organization', href: '/organization' },
+  { name: 'Gallery', href: '/gallery' },
+  { name: 'News', href: '/news' },
+  { name: 'Membership', href: '/membership' },
+  { name: 'Contact', href: '/contact' },
+];
+
+function isActive(href: string) {
+  if (href === '/') {
+    return currentPath === '/';
+  }
+  return currentPath === href || currentPath.startsWith(href + '/');
+}
+---
+
+<header class="header">
+  <div class="container header-container">
+    <a href="/" class="brand-logo" aria-label="IPPMA Malang Home">
+      <img src="/media/logohd 3.png" alt="IPPMA Malang Logo" class="logo-img" width="42" height="42" />
+      <div class="brand-text">
+        <span class="brand-title">IPPMA</span>
+        <span class="brand-subtitle">MALANG</span>
+      </div>
+    </a>
+
+    <button id="mobile-toggle" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+    </button>
+
+    <nav id="primary-navigation" class="primary-nav">
+      <ul class="nav-list">
+        {navLinks.map((link) => (
+          <li class="nav-item">
+            <a 
+              href={link.href} 
+              class={`nav-link ${isActive(link.href) ? 'active' : ''}`}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+            >
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-toggle');
+  const primaryNav = document.getElementById('primary-navigation');
+
+  if (toggleBtn && primaryNav) {
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', (!isExpanded).toString());
+      primaryNav.classList.toggle('open');
+      toggleBtn.classList.toggle('is-active');
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node;
+      if (!toggleBtn.contains(target) && !primaryNav.contains(target) && primaryNav.classList.contains('open')) {
+        primaryNav.classList.remove('open');
+        toggleBtn.classList.remove('is-active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(9, 18, 12, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(198, 241, 157, 0.15);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+  }
+
+  .logo-img {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-light);
+  }
+
+  .brand-subtitle {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--color-primary);
+    margin-top: 0.15rem;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.95rem;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-light-muted);
+    border-radius: var(--radius-full);
+    transition: all 0.25s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+    background-color: rgba(198, 241, 157, 0.08);
+  }
+
+  .nav-link.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+  }
+
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .hamburger-bar {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-toggle.is-active .hamburger-bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .mobile-toggle.is-active .hamburger-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .mobile-toggle.is-active .hamburger-bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  @media (max-width: 960px) {
+    .mobile-toggle { display: flex; }
+    .primary-nav {
+      position: absolute;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background-color: var(--color-dark-surface);
+      border-bottom: 1px solid var(--color-dark-border);
+      padding: 1.5rem;
+      display: none;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .primary-nav.open { display: flex; }
+    .nav-list {
+      flex-direction: column;
+      width: 100%;
+    }
+    .nav-link {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const leadership = [
+  { role: "Ketua Umum", title: "President", name: "Pengurus IPPMA Malang", division: "Executive Board" },
+  { role: "Wakil Ketua", title: "Vice President", name: "Pengurus IPPMA Malang", division: "Executive Board" },
+  { role: "Sekretaris", title: "Secretary", name: "Pengurus IPPMA Malang", division: "Executive Board" },
+  { role: "Bendahara", title: "Treasurer", name: "Pengurus IPPMA Malang", division: "Executive Board" },
+];
+
+const divisions = [
+  { code: "DIV-01", title: "Divisi Internal & Ukhuwah", desc: "Manages member onboarding, student welfare, and internal social cohesion." },
+  { code: "DIV-02", title: "Divisi Seni & Budaya", desc: "Preserves and teaches Acehnese traditional arts, music, dance, and cultural shows." },
+  { code: "DIV-03", title: "Divisi Olahraga & Bakat", desc: "Coordinates sports competitions, fitness tournaments, and student talent showcases." },
+  { code: "DIV-04", title: "Divisi Media & Informasi", desc: "Handles website, documentation, public relations, and official social media (@ippma_reg)." },
+  { code: "DIV-05", title: "Divisi Akademik & Mentorship", desc: "Provides thesis guidance, study workshops, and alumni academic networking." }
+];
+---
+
+<BaseLayout title="Organization Structure — IPPMA Malang">
+  <div class="page-header">
+    <div class="container">
+      <h1>Organization Structure</h1>
+      <p class="subtitle">Meet the leadership and divisions guiding IPPMA Malang.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <h2 class="section-title">Executive Board</h2>
+    <div class="grid grid-2 mb-2">
+      {leadership.map((item) => (
+        <div class="card card-dark member-card">
+          <div class="member-header">
+            <span class="role-badge">{item.role}</span>
+            <span class="division-tag">{item.division}</span>
+          </div>
+          <h3 class="member-title">{item.title}</h3>
+          <p class="member-name">{item.name}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="section-title mt-2">Divisions &amp; Departments</h2>
+    <div class="grid grid-3">
+      {divisions.map((div) => (
+        <div class="card division-card">
+          <div class="div-code">{div.code}</div>
+          <h3>{div.title}</h3>
+          <p>{div.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .member-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .member-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .role-badge {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+  }
+
+  .division-tag {
+    font-size: 0.75rem;
+    color: var(--color-text-light-muted);
+  }
+
+  .member-title {
+    font-size: 1.5rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .member-name {
+    font-size: 0.95rem;
+    color: var(--color-text-light-muted);
+  }
+
+  .division-card {
+    border-top: 3px solid var(--color-primary);
+  }
+
+  .div-code {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #2D6A4F;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .division-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .division-card p {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+</style>

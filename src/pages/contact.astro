@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact Us — IPPMA Malang">
+  <div class="page-header">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p class="subtitle">Reach out to the IPPMA Malang secretariat or executive board.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid grid-2">
+      <div class="card contact-info-card">
+        <div class="badge mb-1">Secretariat Details</div>
+        <h2>Get in Touch</h2>
+        <p class="mb-2">We are here to help incoming students, members, and community partners.</p>
+
+        <div class="info-block mb-1">
+          <div class="info-label">Secretariat Address</div>
+          <div class="info-value">📍 Malang, East Java, Indonesia</div>
+        </div>
+
+        <div class="info-block mb-1">
+          <div class="info-label">Instagram Official</div>
+          <div class="info-value">
+            <a href="https://instagram.com/ippma_reg" target="_blank" rel="noopener" class="link-highlight">@ippma_reg</a>
+          </div>
+        </div>
+
+        <div class="info-block mb-2">
+          <div class="info-label">Email Address</div>
+          <div class="info-value">contact@ippmamalang.org</div>
+        </div>
+
+        <div class="card card-dark whatsapp-box">
+          <h3>Quick Contact via WhatsApp</h3>
+          <p>For urgent inquiries or student assistance, contact our team directly:</p>
+          <a href="https://wa.me/6280000000000" target="_blank" rel="noopener" class="btn btn-primary mt-1">Message on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <h2>Send Us a Message</h2>
+        <p class="form-sub mb-2">Have a question or proposal? Send us a direct message.</p>
+
+        <form class="contact-form" action="https://formspree.io/f/placeholder" method="POST">
+          <div class="form-group">
+            <label for="c-name">Your Name</label>
+            <input type="text" id="c-name" name="name" required placeholder="Nama" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email or WhatsApp</label>
+            <input type="text" id="c-email" name="contact_info" required placeholder="Email atau No. WA" />
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="5" required placeholder="Tulis pesan Anda di sini..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-info-card h2, .form-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-sub {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .info-block {
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1rem;
+  }
+
+  .info-label {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .info-value {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-top: 0.2rem;
+  }
+
+  .link-highlight {
+    color: #2D6A4F;
+    text-decoration: underline;
+  }
+
+  .whatsapp-box {
+    padding: 1.75rem;
+  }
+
+  .whatsapp-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .whatsapp-box p {
+    font-size: 0.9rem;
+    color: var(--color-text-light-muted);
+  }
+
+  .mb-1 { margin-bottom: 1rem; }
+  .mb-2 { margin-bottom: 1.75rem; }
+  .mt-1 { margin-top: 1rem; }
+</style>

@@ -1,0 +1,162 @@
+---
+---
+
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <div class="brand-logo mb-1">
+        <img src="/media/logohd 3.png" alt="IPPMA Malang Logo" class="logo-img" width="36" height="36" />
+        <span class="brand-title">IPPMA MALANG</span>
+      </div>
+      <p class="footer-desc">
+        Ikatan Pelajar Pemuda dan Mahasiswa Aceh in Malang. A home away from home fostering silaturahmi, cultural identity, and academic mentorship since 1990.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/programs">Programs</a></li>
+          <li><a href="/organization">Organization</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="/gallery">Gallery</a></li>
+          <li><a href="/news">News & Events</a></li>
+          <li><a href="/membership">Join Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social Connections</h4>
+        <p class="social-text">Follow our active community media:</p>
+        <div class="social-btns">
+          <a href="https://instagram.com/ippma_reg" target="_blank" rel="noopener" class="btn btn-secondary text-sm">Instagram @ippma_reg</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container bottom-container">
+      <p>&copy; {new Date().getFullYear()} IPPMA Malang. All rights reserved.</p>
+      <p class="accent-text">Est. 1990 · Malang, East Java</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light-muted);
+    border-top: 1px solid var(--color-dark-border);
+    margin-top: auto;
+  }
+
+  .footer-container {
+    padding-top: 4.5rem;
+    padding-bottom: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  @media (min-width: 900px) {
+    .footer-container {
+      grid-template-columns: 1.2fr 2fr;
+    }
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 380px;
+    margin-top: 0.75rem;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-heading);
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin-bottom: 0.65rem;
+  }
+
+  .footer-col a {
+    font-size: 0.9rem;
+    color: var(--color-text-light-muted);
+  }
+
+  .footer-col a:hover {
+    color: var(--color-primary);
+  }
+
+  .social-text {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
+  }
+
+  .bottom-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 600px) {
+    .bottom-container {
+      flex-direction: row;
+    }
+  }
+
+  .accent-text {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .mb-1 { margin-bottom: 0.75rem; }
+  .text-sm { font-size: 0.85rem; padding: 0.5rem 1rem; }
+</style>

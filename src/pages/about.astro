@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About Us — IPPMA Malang">
+  <div class="page-header">
+    <div class="container">
+      <h1>About IPPMA Malang</h1>
+      <p class="subtitle">Preserving culture, fostering brotherhood &amp; sisterhood in Malang since 1990.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid grid-2">
+      <div class="card history-card">
+        <div class="badge mb-1">Our Origins</div>
+        <h2>30+ Years of Silaturahmi</h2>
+        <p class="story-text">
+          IPPMA Malang was founded in 1990 by Acehnese students studying in Malang, with the goal of strengthening ties (<em>silaturahmi</em>) among the Acehnese community living away from home.
+        </p>
+        <p class="story-text">
+          Since then, the organization has supported generations of students through orientation programs, cultural preservation, and academic mentorship.
+        </p>
+      </div>
+
+      <div class="card mission-card">
+        <div class="badge mb-1">Vision &amp; Purpose</div>
+        <h2>Mission &amp; Vision</h2>
+        <h3>Vision</h3>
+        <p class="mb-1">
+          To be a supportive and unifying home for Acehnese students in Malang, preserving Acehnese identity while helping members thrive academically and personally.
+        </p>
+        <h3>Mission</h3>
+        <ul class="styled-list">
+          <li>Welcome and guide new Acehnese students adjusting to life in Malang.</li>
+          <li>Preserve and share Acehnese culture and traditions.</li>
+          <li>Foster brotherhood/sisterhood (<em>ukhuwah</em>) among members.</li>
+          <li>Support members' academic and personal success.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-dark values-section mt-2">
+      <h2 class="text-center mb-2">Core Values</h2>
+      <div class="grid grid-4 values-grid">
+        <div class="value-card">
+          <div class="value-tag">01</div>
+          <h4>Silaturahmi</h4>
+          <p>Strong brotherhood and sisterhood among all Acehnese students.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-tag">02</div>
+          <h4>Identity &amp; Culture</h4>
+          <p>Preserving and celebrating rich Acehnese heritage.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-tag">03</div>
+          <h4>Mutual Support</h4>
+          <p>Helping each other academically, socially, and emotionally.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-tag">04</div>
+          <h4>Faith &amp; Community</h4>
+          <p>Rooted in Islamic values and active community involvement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .history-card, .mission-card {
+    border-left: 4px solid var(--color-primary);
+  }
+
+  .history-card h2, .mission-card h2 {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .story-text {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--color-text-body);
+    margin-bottom: 1rem;
+  }
+
+  .mission-card h3 {
+    font-size: 1.2rem;
+    color: #2D6A4F;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .styled-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .styled-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.98rem;
+    color: var(--color-text-body);
+  }
+
+  .styled-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+  }
+
+  .values-section {
+    padding: 3.5rem 2.5rem;
+  }
+
+  .values-grid {
+    gap: 1.5rem;
+  }
+
+  .value-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(198, 241, 157, 0.15);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    transition: all 0.25s ease;
+  }
+
+  .value-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+  }
+
+  .value-tag {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .value-card h4 {
+    font-size: 1.15rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .value-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-light-muted);
+  }
+
+  .text-center { text-align: center; }
+  .mb-1 { margin-bottom: 0.75rem; }
+  .mb-2 { margin-bottom: 2rem; }
+</style>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Membership / Join Us — IPPMA Malang">
+  <div class="page-header">
+    <div class="container">
+      <h1>Join IPPMA Malang</h1>
+      <p class="subtitle">Become part of our Acehnese student community in Malang.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid grid-2">
+      <div class="card info-card">
+        <div class="badge mb-1">Eligibility &amp; Benefits</div>
+        <h2>Who Can Join?</h2>
+        <ul class="benefit-list mb-2">
+          <li>Acehnese students currently enrolled in high school, academy, or university in Malang.</li>
+          <li>Acehnese youth living in Malang looking for community and cultural connection.</li>
+          <li>Anyone interested in actively supporting Acehnese student welfare and activities.</li>
+        </ul>
+
+        <h2>Why Join Us?</h2>
+        <ul class="benefit-list">
+          <li><strong>Home away from home:</strong> Connect with fellow Acehnese students and alumni.</li>
+          <li><strong>Academic &amp; Career Mentorship:</strong> Access study groups, thesis support, and senior advice.</li>
+          <li><strong>Cultural Preservation:</strong> Join traditional arts, music, dance, and cultural events.</li>
+          <li><strong>Community Support:</strong> Mutual aid and assistance during your stay in Malang.</li>
+        </ul>
+      </div>
+
+      <div class="card form-card">
+        <h2>Registration Form</h2>
+        <p class="form-sub mb-2">Fill out your details to connect with the IPPMA executive board.</p>
+        
+        <form class="contact-form" action="https://formspree.io/f/placeholder" method="POST">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Nama Lengkap" />
+          </div>
+          <div class="form-group">
+            <label for="campus">Campus / Institution in Malang</label>
+            <input type="text" id="campus" name="campus" required placeholder="e.g. Universitas Brawijaya, UMM, UM" />
+          </div>
+          <div class="form-group">
+            <label for="origin">Origin in Aceh</label>
+            <input type="text" id="origin" name="origin" required placeholder="e.g. Banda Aceh, Lhokseumawe, Aceh Besar" />
+          </div>
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp Number</label>
+            <input type="tel" id="whatsapp" name="whatsapp" required placeholder="08xxxxxxxxxx" />
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Submit Registration</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .info-card h2, .form-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-sub {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+  }
+
+  .benefit-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .benefit-list li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.98rem;
+    color: var(--color-text-body);
+    line-height: 1.6;
+  }
+
+  .benefit-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #2D6A4F;
+    font-weight: 800;
+  }
+
+  .mb-1 { margin-bottom: 0.75rem; }
+  .mb-2 { margin-bottom: 1.5rem; }
+</style>

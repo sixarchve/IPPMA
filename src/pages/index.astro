@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="IPPMA Malang — Ikatan Pelajar Pemuda dan Mahasiswa Aceh">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">Established 1990 · Malang</div>
+        <h1 class="hero-heading">
+          Ikatan Pelajar Pemuda <br />
+          <span class="highlight-text">&amp; Mahasiswa Aceh</span>
+        </h1>
+        <p class="hero-text">
+          Building a supportive home away from home for Acehnese students in Malang through cultural heritage, academic mentorship, and strong community brotherhood.
+        </p>
+        <div class="hero-actions">
+          <a href="/membership" class="btn btn-primary">Join IPPMA Malang</a>
+          <a href="/about" class="btn btn-secondary">Explore Our History</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card">
+          <img src="/media/logohd 3.png" alt="IPPMA Malang Official Emblem" class="hero-logo-img" />
+          <div class="visual-tag">
+            <span class="tag-title">Silaturahmi &amp; Ukhuwah</span>
+            <span class="tag-sub">Preserving Identity in Malang</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="section intro-section">
+    <div class="container">
+      <div class="card intro-card">
+        <div class="badge mb-1">Welcome Community</div>
+        <h2>A Unifying Home for Acehnese Students</h2>
+        <p class="lead-paragraph">
+          IPPMA Malang (Ikatan Pelajar Pemuda dan Mahasiswa Aceh) is a student community for Acehnese students studying in Malang. Founded in 1990, we bring together students far from home through cultural events, mentorship, and shared traditions — building a home away from home.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Cards Grid -->
+  <section class="section features-section">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card feature-card">
+          <div class="feature-number">01</div>
+          <h3>History &amp; Identity</h3>
+          <p>Discover our 30+ year journey supporting generations of Acehnese youth living in Malang.</p>
+          <a href="/about" class="feature-link">Read Story &rarr;</a>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-number">02</div>
+          <h3>Active Programs</h3>
+          <p>Orientation onboarding, cultural arts teaching, Islamic holiday gatherings, and thesis mentorship.</p>
+          <a href="/programs" class="feature-link">View Activities &rarr;</a>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-number">03</div>
+          <h3>Join the Community</h3>
+          <p>Are you an Acehnese student in Malang? Get registered and connect with fellow members today.</p>
+          <a href="/membership" class="feature-link">Register Now &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-dark-surface) 100%);
+    color: var(--color-text-light);
+    padding: 6rem 0 7rem 0;
+    position: relative;
+    border-bottom: 1px solid var(--color-dark-border);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: var(--radius-full);
+    background: rgba(198, 241, 157, 0.12);
+    color: var(--color-primary);
+    border: 1px solid rgba(198, 241, 157, 0.25);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-heading {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-heading {
+      font-size: 3.5rem;
+    }
+  }
+
+  .highlight-text {
+    color: var(--color-primary);
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-text {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--color-text-light-muted);
+    margin-bottom: 2.5rem;
+    max-width: 580px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .visual-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(198, 241, 157, 0.2);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+    max-width: 340px;
+    width: 100%;
+  }
+
+  .hero-logo-img {
+    height: 140px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+  }
+
+  .visual-tag {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tag-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+  }
+
+  .tag-sub {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+  }
+
+  /* Intro Section */
+  .intro-card {
+    background: var(--color-surface-white);
+    border: 1.5px solid var(--color-border-light);
+    border-top: 4px solid var(--color-primary);
+    padding: 3rem;
+  }
+
+  .intro-card h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .lead-paragraph {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--color-text-body);
+  }
+
+  /* Feature Cards */
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feature-number {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+
+  .feature-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .feature-link {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-text-dark);
+  }
+
+  .feature-card:hover .feature-link {
+    color: #2D6A4F;
+    transform: translateX(4px);
+  }
+
+  .mb-1 { margin-bottom: 1rem; }
+</style>
